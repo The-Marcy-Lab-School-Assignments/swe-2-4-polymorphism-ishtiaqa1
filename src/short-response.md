@@ -51,6 +51,8 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
+This snippet demonstrates **polymorphism** because each `class` **inherits** the `Shape class` which also inherits the `getArea()` **method**. However, the inherited method is unique for each **sub class**. This is **overriding** the original `getArea()` method, based on the specific shape sub class.
+
 ---
 
 ## Prompt 2
@@ -67,23 +69,23 @@ class Media {
   }
 }
 
-class Song {
+class Song extends Media {
   constructor(title, artist) {
-    this.title = title;
+    super(title);
     this.artist = artist;
   }
-  playSong() {
-    return `♪ Playing "${this.title}" by ${this.artist}`;
+  play() {
+    return `♪ ${super.play()} by ${this.artist}`;
   }
 }
 
-class Podcast {
+class Podcast extends Media {
   constructor(title, host) {
-    this.title = title;
+    super(title);
     this.host = host;
   }
-  playPodcast() {
-    return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
+  play() {
+    return `🎙️ ${super.play()} hosted by ${this.host}`;
   }
 }
 
@@ -94,13 +96,7 @@ const playlist = [
 ];
 
 playlist.forEach(item => {
-  if (item instanceof Song) {
-    console.log(item.playSong());
-  } else if (item instanceof Podcast) {
-    console.log(item.playPodcast());
-  } else {
-    console.log(item.play());
-  }
+  console.log(item.play());
 });
 ```
 
@@ -111,3 +107,50 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+
+I rewrote the `Song` and the `Podcast` **classes** to `extend` the `Media` class. Then, I changed the `playSong()` and the `playPodcast()` **methods** to **override** the **inherited** `play()` method from `Media`. I also edited the last **higher order array method** `playlist.forEach()` to call `console.log(item.play)` instead of checking each **instance** and printing the the `playSong()` and the `playPodcast()`, since we used **polymorphism** to have `play()` to work for all **subclasses**. 
+
+If I made a new `class` of `Video` using the original code, I would have to have a separate `play()` method maybe `playVideo()`. Whereas now I can add `play()` and override it. Heres an example:
+
+```js
+class Video {
+  constructor(title, host) {
+    this.title = title;
+    this.host = host;
+  }
+  playVideo() {
+    return `Playing media: ${this.title} played by ${this.host}`;
+  }
+}
+
+playlist.forEach(item => {
+  if (item instanceof Song) {
+    console.log(item.playSong());
+  } else if (item instanceof Podcast) {
+    console.log(item.playPodcast());
+  } else if (item instanceof Video) {
+    console.log(item.playVideo());
+  } else {
+    console.log(item.play());
+  }
+});
+```
+
+**Or** I can do:
+
+```js
+class Video extends Media{
+  constructor(title, host) {
+    super(title)
+    this.host = host;
+  }
+  play() {
+    return `${super.play()} played by ${this.host}`;
+  }
+}
+
+playlist.forEach(item => {
+  console.log(item.play());
+});
+```
